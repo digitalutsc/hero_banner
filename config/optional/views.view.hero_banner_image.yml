@@ -10,7 +10,6 @@ dependencies:
     - field.storage.media.field_hero_title
     - field.storage.media.field_media_image
     - node.type.page
-    - responsive_image.styles.16_5_and_16_9_mixed_aspect_ratio
   module:
     - image
     - link

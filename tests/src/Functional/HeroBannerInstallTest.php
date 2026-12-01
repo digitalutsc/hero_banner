@@ -2,7 +2,6 @@
 
 namespace Drupal\Tests\hero_banner\Functional;
 
-use Drupal\Core\Config\FileStorage;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
@@ -14,23 +13,15 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 class HeroBannerInstallTest extends HeroBannerTestBase {
 
   /**
-   * Tests that the shipped configuration is created under its own names.
+   * Tests that all the shipped configuration is created.
    *
+   * Including the responsive image style, as bootstrap_barrio is installed.
    * Strict config schema checking is on, so creating it also checks it
    * against the schema.
    */
   public function testShippedConfig() {
-    $path = $this->container->get('extension.list.module')->getPath('hero_banner');
     $active = $this->container->get('config.storage');
-    $missing = [];
-    foreach (['install', 'optional'] as $directory) {
-      $storage = new FileStorage($path . '/config/' . $directory);
-      foreach ($storage->listAll() as $name) {
-        if (!isset(static::NOT_INSTALLABLE[$name]) && !$active->exists($name)) {
-          $missing[] = $name;
-        }
-      }
-    }
+    $missing = array_values(array_filter($this->shippedConfigNames(), fn($name) => !$active->exists($name)));
     $this->assertSame([], $missing);
 
     // The main pieces.

@@ -39,26 +39,12 @@ class HeroBannerConfigSchemaTest extends KernelTestBase {
     'views',
     'breakpoint',
     'responsive_image',
-    'language',
-    'content_translation',
     'crop',
     'image_widget_crop',
     'field_group',
     'field_permissions',
     'entity_reference_revisions',
     'paragraphs',
-  ];
-
-  /**
-   * Schema errors expected because a module isn't available in CI.
-   *
-   * The landing page form display has third-party settings of
-   * media_library_edit, which the module neither declares nor requires.
-   *
-   * @var string[]
-   */
-  protected const KNOWN_GAPS = [
-    'core.entity_form_display.node.landing_page.default:content.field_media_banner_.third_party_settings.media_library_edit',
   ];
 
   /**
@@ -76,10 +62,7 @@ class HeroBannerConfigSchemaTest extends KernelTestBase {
           $errors[$name] = 'No schema exists.';
         }
         elseif (is_array($result)) {
-          $result = array_diff_key($result, array_flip(static::KNOWN_GAPS));
-          if ($result) {
-            $errors[$name] = $result;
-          }
+          $errors[$name] = $result;
         }
       }
     }

@@ -9,7 +9,6 @@ dependencies:
     - field.storage.media.field_hero_link
     - field.storage.media.field_hero_title
     - field.storage.media.field_media_image
-    - field.storage.node.field_exhibit_name
     - node.type.page
     - responsive_image.styles.16_5_and_16_9_mixed_aspect_ratio
   module:
@@ -37,13 +36,15 @@ display:
     display_options:
       title: 'Hero banner - Front page'
       fields:
-        field_exhibit_name:
-          id: field_exhibit_name
-          table: node__field_exhibit_name
-          field: field_exhibit_name
+        title:
+          id: title
+          table: node_field_data
+          field: title
           relationship: none
           group_type: group
           admin_label: ''
+          entity_type: node
+          entity_field: title
           plugin_id: field
           label: ''
           exclude: false
@@ -86,11 +87,11 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          click_sort_column: target_id
-          type: entity_reference_label
+          click_sort_column: value
+          type: string
           settings:
-            link: true
-          group_column: target_id
+            link_to_entity: true
+          group_column: value
           group_columns: {  }
           group_rows: true
           delta_limit: 0
@@ -267,8 +268,7 @@ display:
         - url
         - 'user.node_grants:view'
         - user.permissions
-      tags:
-        - 'config:field.storage.node.field_exhibit_name'
+      tags: {  }
   block_1:
     id: block_1
     display_title: '16:9 and 16:5 Mixed aspect ratio - Hero banner - front page'

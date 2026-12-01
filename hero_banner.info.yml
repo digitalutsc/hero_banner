@@ -21,3 +21,6 @@ dependencies:
   - imce
   - image_widget_crop
   - field_group
+  - path
+  - views
+  - media_library
